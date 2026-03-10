@@ -1,10 +1,14 @@
 # Runbook: Codex Login Error - Token Exchange 403 Forbidden
 
+> 中文说明：本手册用于处理 Codex 登录阶段 `token exchange` 返回 `403 Forbidden` 的问题。
+
 ## Severity
 Medium (can be High if blocking critical delivery workflows)
 
 ## Error Signature
 `Token exchange failed: token endpoint returned status 403 Forbidden`
+
+中文错误关键字：`Token exchange failed`、`403 Forbidden`
 
 ## Symptoms
 - `codex login` fails consistently
@@ -17,6 +21,9 @@ Medium (can be High if blocking critical delivery workflows)
 3. Expired/revoked credentials cached locally
 4. Corporate proxy/security gateway blocking token endpoint
 5. System clock drift causing token validation failure
+
+中文解读：
+- 最常见的是账号权限、组织上下文错误，或企业网络策略拦截。
 
 ## Preconditions
 - User can access network and identity provider
@@ -38,6 +45,9 @@ Medium (can be High if blocking critical delivery workflows)
 5. Check local time sync:
    - Ensure NTP/system time is accurate
 
+中文建议：
+- 先查“权限与组织上下文”，再查“网络与时间同步”，能最快定位大多数 403 场景。
+
 ## Remediation Steps
 1. Re-authenticate with correct account and org context
 2. Clear stale local credentials and tokens
@@ -49,6 +59,9 @@ Medium (can be High if blocking critical delivery workflows)
 ## Validation
 - `codex login` completes without 403
 - Subsequent authenticated command succeeds (for example: `codex run "health check"`)
+
+中文验收标准：
+- 登录成功且后续受保护命令可正常执行，即可判定修复完成。
 
 ## Escalation
 Escalate to platform/admin team if:
